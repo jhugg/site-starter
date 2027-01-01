@@ -126,7 +126,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" \
             -f state=in_progress -f log_url="$RUN_URL" > /dev/null
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Copy the site to the published branch
         env:
@@ -210,7 +210,7 @@ jobs:
           [[ "$slug" =~ ^[a-z0-9][a-z0-9-]{0,80}$ ]] || { echo "::error::can't make a folder name from \"$name\""; exit 1; }
           echo "DRAFT_HOME=$DRAFTS_FOLDER/$slug" >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Remove the preview
         env:
